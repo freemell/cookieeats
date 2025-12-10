@@ -1,0 +1,471 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: auto;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  animation: fadeInOut 20s infinite;
+  transition: opacity 2s ease-in-out;
+}
+
+.bg-image-1 {
+  background-image: url('/pics/cheif.png');
+  animation-delay: 0s;
+}
+
+.bg-image-2 {
+  background-image: url('/pics/image.png');
+  animation-delay: 10s;
+  opacity: 0;
+}
+
+@keyframes fadeInOut {
+    0%, 45% {
+        opacity: 0.3;
+    }
+    50%, 95% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0.3;
+    }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px;
+  padding-top: 80px;
+  padding-bottom: 40px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.clock-container {
+  text-align: center;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 15px 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+}
+
+.current-time {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.current-date {
+  font-size: 1rem;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  opacity: 0.9;
+}
+
+.greeting {
+  font-size: 2rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.meal-reminders {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.meal-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  width: 100%;
+  max-width: 500px;
+}
+
+.meal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.meal-card.active {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+  animation: pulse 2s infinite;
+}
+
+.meal-card.passed {
+  opacity: 0.6;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.meal-card.completed {
+  opacity: 0.8;
+  background: rgba(76, 175, 80, 0.2);
+  border-color: rgba(76, 175, 80, 0.4);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 6px 30px rgba(255, 255, 255, 0.5);
+    }
+}
+
+.meal-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.meal-card.active .meal-icon {
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.meal-info {
+  flex: 1;
+}
+
+.meal-info h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.meal-time {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.meal-status {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.meal-card.active .meal-status {
+  color: #ffeb3b;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.stats-container {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  min-width: 100px;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 5px;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 87, 34, 0.9);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.5s ease-out;
+  z-index: 100;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.top-buttons {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.settings-button,
+.history-button {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.settings-button:hover,
+.history-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.settings-button:hover {
+  transform: rotate(90deg) scale(1.1);
+}
+
+.missed-meals-alert {
+  background: rgba(255, 87, 34, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 87, 34, 0.5);
+  border-radius: 15px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 500px;
+  animation: slideDown 0.5s ease-out;
+  box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.missed-meals-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.missed-meals-content {
+  flex: 1;
+}
+
+.missed-meals-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  margin-bottom: 5px;
+}
+
+.missed-meals-list {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .content {
+    padding: 15px;
+    padding-top: 70px;
+    padding-bottom: 30px;
+  }
+  
+  .clock-container {
+    padding: 12px 20px;
+    margin-bottom: 15px;
+  }
+  
+  .current-time {
+    font-size: 2rem;
+  }
+  
+  .current-date {
+    font-size: 0.9rem;
+  }
+  
+  .greeting {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .meal-card {
+    padding: 15px;
+    gap: 12px;
+  }
+  
+  .meal-icon {
+    font-size: 2rem;
+  }
+  
+  .meal-info h2 {
+    font-size: 1.3rem;
+  }
+  
+  .meal-time {
+    font-size: 0.9rem;
+  }
+  
+  .meal-status {
+    font-size: 1rem;
+  }
+  
+  .stats-container {
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .stat-card {
+    padding: 10px 12px;
+    min-width: 70px;
+  }
+  
+  .stat-value {
+    font-size: 1.3rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+  
+  .top-buttons {
+    top: 15px;
+    left: 15px;
+    gap: 8px;
+  }
+  
+  .settings-button,
+  .history-button {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .missed-meals-alert {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+  }
+  
+  .missed-meals-icon {
+    font-size: 1.5rem;
+  }
+  
+  .missed-meals-title {
+    font-size: 1rem;
+  }
+  
+  .missed-meals-list {
+    font-size: 0.85rem;
+  }
+}
+
